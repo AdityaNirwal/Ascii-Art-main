@@ -52,7 +52,7 @@ Getting Started
 
 1. Clone the Repository
 
-git clone https://github.com/ganeshkaity/Ascii-Art.git
+git clone https://github.com/AdityaNirwal/Ascii-Art.git
 
 2. Navigate to the Project Directory
 
