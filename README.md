@@ -52,7 +52,7 @@ Getting Started
 
 1. Clone the Repository
 
-git clone https://github.com/AdityaNirwal/Ascii-Art.git
+git clone https://github.com/AdityaNirwal/Ascii-Art-main
 
 2. Navigate to the Project Directory
 
@@ -126,8 +126,8 @@ Author
 
 Ganesh Kaity
 
-- GitHub: "@ganeshkaity" (https://github.com/ganeshkaity)
-- Project Repository: "Ascii-Art" (https://github.com/ganeshkaity/Ascii-Art)
+- GitHub: "@ganeshkaity" (https://github.com/AdityaNirwal)
+- Project Repository: "Ascii-Art" (https://github.com/AdityaNirwal/Ascii-Art-main)
 
 ---
 
