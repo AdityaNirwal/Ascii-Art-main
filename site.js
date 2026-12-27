@@ -7,7 +7,8 @@ const ctx = canvas.getContext("2d");
 const sample = document.createElement("canvas");
 const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
 const ramp = " .:-=+*#%@";
-const MUSIC_START_SECONDS = 20;
+const MUSIC_START_SECONDS = 70;
+const MUSIC_END_SECONDS = 130;
 let width = 0;
 let height = 0;
 let lastDraw = -Infinity;
@@ -59,9 +60,28 @@ function render(now) {
   requestAnimationFrame(render);
 }
 
-// Skip the instrumental intro each time the song starts or loops.
+// Loop the requested excerpt from 1:10 to 2:10.
+let loopTimer;
+function scheduleLoop() {
+  clearTimeout(loopTimer);
+  if (song.paused || song.seeking) return;
+  const remaining = Math.max(0, MUSIC_END_SECONDS - song.currentTime);
+  loopTimer = setTimeout(() => {
+    song.currentTime = MUSIC_START_SECONDS;
+  }, remaining * 1000 / song.playbackRate);
+}
+
 song.addEventListener("loadedmetadata", () => {
   song.currentTime = MUSIC_START_SECONDS;
+});
+song.addEventListener("playing", scheduleLoop);
+song.addEventListener("seeked", scheduleLoop);
+song.addEventListener("ratechange", scheduleLoop);
+song.addEventListener("pause", () => clearTimeout(loopTimer));
+song.addEventListener("timeupdate", () => {
+  if (song.currentTime >= MUSIC_END_SECONDS) {
+    song.currentTime = MUSIC_START_SECONDS;
+  }
 });
 song.addEventListener("ended", () => {
   song.currentTime = MUSIC_START_SECONDS;
