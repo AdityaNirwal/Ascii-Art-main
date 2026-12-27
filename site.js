@@ -1,22 +1,19 @@
 const video = document.getElementById("source");
 const song = document.getElementById("song");
 const canvas = document.getElementById("art");
-const stage = document.getElementById("stage");
+const startMusic = document.getElementById("startMusic");
+const statusLabel = document.getElementById("status");
 const ctx = canvas.getContext("2d");
 const sample = document.createElement("canvas");
 const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
-const statusLabel = document.getElementById("status");
-const frameLabel = document.getElementById("frameLabel");
-const musicButton = document.getElementById("musicButton");
 const ramp = " .:-=+*#%@";
 let width = 0;
 let height = 0;
-let frame = 0;
 let lastDraw = -Infinity;
 
 function resize() {
-  width = stage.clientWidth;
-  height = stage.clientHeight;
+  width = window.innerWidth;
+  height = window.innerHeight;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
@@ -27,22 +24,17 @@ function resize() {
 function render(now) {
   if (video.readyState >= 2 && width && height && now - lastDraw >= 40) {
     lastDraw = now;
-    // The source has black borders above and below the portrait.
-    const sx = 0;
-    const sy = video.videoHeight * 0.29;
-    const sw = video.videoWidth;
-    const sh = video.videoHeight * 0.38;
-    const artWidth = width * 0.94;
-    const artHeight = Math.min(height * 0.72, artWidth * sh / sw);
-    const cellW = width < 550 ? 4.2 : 5.7;
+    const cellW = Math.max(5.7, width / 280);
     const cellH = cellW * 1.65;
-    const cols = Math.max(1, Math.floor(artWidth / cellW));
-    const rows = Math.max(1, Math.floor(artHeight / cellH));
+    const cols = Math.max(1, Math.floor(width / cellW));
+    const rows = Math.max(1, Math.floor(height / cellH));
     if (sample.width !== cols || sample.height !== rows) {
       sample.width = cols;
       sample.height = rows;
     }
-    sampleCtx.drawImage(video, sx, sy, sw, sh, 0, 0, cols, rows);
+    // Remove the black borders in the source and fill the viewport.
+    sampleCtx.drawImage(video, 0, video.videoHeight * 0.29,
+      video.videoWidth, video.videoHeight * 0.38, 0, 0, cols, rows);
     const pixels = sampleCtx.getImageData(0, 0, cols, rows).data;
     const x0 = (width - cols * cellW) / 2;
     const y0 = (height - rows * cellH) / 2;
@@ -61,35 +53,31 @@ function render(now) {
         ctx.fillText(char, x0 + x * cellW, y0 + y * cellH, cellW);
       }
     }
-    frameLabel.textContent = String(++frame).padStart(4, "0");
     statusLabel.textContent = "";
   }
   requestAnimationFrame(render);
 }
 
-musicButton.addEventListener("click", async () => {
+async function playMusic() {
   try {
     song.volume = 0.35;
     await song.play();
-    musicButton.textContent = "♪  Music playing";
-    musicButton.disabled = true;
+    startMusic.hidden = true;
   } catch (error) {
-    musicButton.textContent = "Try playing music again";
+    // Browsers may require a click or tap before allowing audio.
   }
-});
+}
+
+startMusic.addEventListener("click", playMusic);
 video.addEventListener("error", () => {
-  statusLabel.textContent = "Could not load eye.mp4. Check that it is included in the site.";
+  statusLabel.textContent = "Unable to load the eye animation.";
 });
-video.addEventListener("loadeddata", () => {
-  statusLabel.textContent = "";
-});
-new ResizeObserver(resize).observe(stage);
+window.addEventListener("resize", resize);
 resize();
 video.muted = true;
 video.play().catch(() => {
-  statusLabel.textContent = "Click the artwork to start the animation.";
+  statusLabel.textContent = "Tap to start the animation.";
+  startMusic.addEventListener("click", () => video.play().catch(() => {}));
 });
-stage.addEventListener("click", () => {
-  if (video.paused) video.play().catch(() => {});
-});
+playMusic();
 requestAnimationFrame(render);

@@ -3,34 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0d10">
+  <meta name="theme-color" content="#08090b">
   <title>The ASCII Eyes</title>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand"><span class="mark" aria-hidden="true">[◉]</span> ASCII STUDIO</div>
-      <span class="edition">VISUAL STUDY / 01</span>
-    </header>
-    <section class="intro">
-      <p class="eyebrow"><span class="dot"></span> INTERACTIVE ASCII ART</p>
-      <h1>The ASCII Eyes<span class="accent">.</span></h1>
-      <p class="subtitle">An animated portrait rendered one character at a time.</p>
-    </section>
-    <section class="viewer" aria-label="ASCII eye animation">
-      <div class="stage" id="stage">
-        <div class="stage-top"><span>● &nbsp; LIVE RENDER</span><span id="modeLabel">COLOUR</span></div>
-        <canvas id="art" role="img" aria-label="Animated ASCII portrait of eyes"></canvas>
-        <div class="stage-bottom"><span>FRAME BUFFER</span><span id="frameLabel">0000</span></div>
-        <p id="status" role="status">Loading eye animation…</p>
-      </div>
-      <div class="toolbar">
-        <button id="musicButton" class="primary" type="button">▶ &nbsp; Play music</button>
-        <span class="track">♪ &nbsp; Guzarish</span>
-      </div>
-    </section>
-    <footer>ASCII STUDIO <span>·</span> Made with characters &amp; light</footer>
+  <main aria-label="ASCII eyes">
+    <canvas id="art" role="img" aria-label="Animated ASCII portrait of eyes"></canvas>
+    <button id="startMusic" type="button" aria-label="Play background music"></button>
+    <p id="status" role="status">Loading…</p>
   </main>
   <video id="source" src="eye.mp4" muted loop playsinline preload="auto" hidden></video>
   <audio id="song" src="guzarish.wav" preload="none" loop></audio>
