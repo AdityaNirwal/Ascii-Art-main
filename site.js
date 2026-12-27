@@ -60,41 +60,6 @@ function render(now) {
   requestAnimationFrame(render);
 }
 
-// User-supplied lines. Times are approximate and can be adjusted to the vocals.
-const lyricLine = document.getElementById("lyricLine");
-const lyrics = [
-  [70, "Hamein chitthiyan mili hain mahtab se"],
-  [74, "Hamein chitthiyan mili hain mahtab se"],
-  [78, "Koi bach nahi payega shabab se"],
-  [82, "Aaj aaye hain huzoor benaqab se"],
-  [86, "Guzarishon pe gaur kijiye"],
-  [90, "Guzarishon pe gaur kijiye"],
-  [94, "Baat hui hai baharon ki gulab se"],
-  [98, "Waqfiyatein bhi ho gayi shadaab se"],
-  [102, "Woh toh maangte hain shokhiyan janab se"],
-  [106, "Guzarishon pe gaur kijiye"],
-  [110, "Guzarishon pe gaur kijiye"],
-  [114, "Aashiqana sa mizaj hai adaon mein"],
-  [118, "Woh milayenge suroor bhi fizaon mein"],
-  [122, "Aashiqana sa mizaj hai adaon mein"],
-  [126, "Woh milayenge suroor bhi fizaon mein..."]
-];
-
-function updateLyrics() {
-  const time = song.currentTime;
-  const visible = !song.paused && time >= MUSIC_START_SECONDS && time < MUSIC_END_SECONDS;
-  lyricLine.hidden = !visible;
-  if (!visible) return;
-  const line = lyrics.findLast(entry => time >= entry[0]);
-  const text = line ? line[1] : "";
-  if (lyricLine.textContent !== text) lyricLine.textContent = text;
-}
-
-song.addEventListener("timeupdate", updateLyrics);
-song.addEventListener("seeked", updateLyrics);
-song.addEventListener("playing", updateLyrics);
-song.addEventListener("pause", updateLyrics);
-
 // Loop the requested excerpt from 1:10 to 2:10.
 let loopTimer;
 function scheduleLoop() {
