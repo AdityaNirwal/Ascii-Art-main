@@ -7,6 +7,7 @@ const ctx = canvas.getContext("2d");
 const sample = document.createElement("canvas");
 const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
 const ramp = " .:-=+*#%@";
+const MUSIC_START_SECONDS = 20;
 let width = 0;
 let height = 0;
 let lastDraw = -Infinity;
@@ -58,9 +59,21 @@ function render(now) {
   requestAnimationFrame(render);
 }
 
+// Skip the instrumental intro each time the song starts or loops.
+song.addEventListener("loadedmetadata", () => {
+  song.currentTime = MUSIC_START_SECONDS;
+});
+song.addEventListener("ended", () => {
+  song.currentTime = MUSIC_START_SECONDS;
+  song.play().catch(() => { startMusic.hidden = false; });
+});
+
 async function playMusic() {
   try {
     song.volume = 0.35;
+    if (song.readyState >= 1 && song.currentTime < MUSIC_START_SECONDS) {
+      song.currentTime = MUSIC_START_SECONDS;
+    }
     await song.play();
     startMusic.hidden = true;
   } catch (error) {
